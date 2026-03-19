@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Запись от {{ ddsrecord.created_at }}{% endblock %}
+
+{% block content %}
+    <h1>{{ letter.subject }}</h1>
+    <p><strong>Дата записи:</strong> {{ ddsrecord.custom_date }}</p>
+    <p><strong>Статус записи:</strong> {{ ddsrecord.status }}</p>
+    <p><strong>Тип:</strong> {{ ddsrecord.type }} </p>
+    <p><strong>Категория:</strong> {{ ddsrecord.category }}</p>
+    <p><strong>Подкатегория:</strong> {{ ddsrecord.subcategory }} </p>
+    <p><strong>Сумма:</strong> {{ ddsrecord.amount }}</p>
+    <p><strong>Комментарий:</strong> {{ ddsrecord.comment }} </p>
+    <a class="btn btn-primary" href="{% url 'tracker.home' %}">На главную</a>
+    <a class="btn btn-warning" href="{% url 'tracker:update_ddsrecord' ddsrecord.pk %}">Редактировать</a>
+    <a class="btn btn-warning" href="{% url 'tracker:delete_ddsrecord' ddsrecord.pk %}">Удалить</a>
+{% endblock %}

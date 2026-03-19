@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h1>Список записей DDSRecord</h1>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Статус</th>
+                <th>Тип</th>
+                <th>Категория</th>
+                <th>Подкатегория</th>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <!-- добавьте другие поля по необходимости -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for ddsrecord in ddsrecords %}
+            <tr>
+                <td>{{ ddsrecord.id }}</td>
+                <td>{{ ddsrecord.status.name }}</td>
+                <td>{{ ddsrecord.type.name }}</td>
+                <td>{{ ddsrecord.category.name }}</td>
+                <td>{{ ddsrecord.subcategory.name }}</td>
+                <td>{{ ddsrecord.custom_date }}</td>
+                <td>{{ ddsrecord.amount }}</td>
+
+                <!-- ссылки на редактирование и удаление -->
+                <td><a href="{% url 'update_ddsrecord' ddsrecord.pk %}">Редактировать</a></td>
+                <td><a href="{% url 'delete_ddsrecord' ddsrecord.pk %}">Удалить</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8">Нет записей.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- ссылка на страницу добавления -->
+    <p><a href="{% url 'add_ddsrecord' %}">Добавить новую запись</a></p>
+
+
+{% endblock %}

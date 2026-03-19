@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавление записи о движении денежных средств{% endblock %}
+
+{% block content %}
+    <h1>Добавить запись о ДДС</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить </button>
+    </form>
+    <a href="/home/">На главную</a>
+{% endblock %}
